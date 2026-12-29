@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "staleclaim"
+version = "0.1.0"
+description = "Scan prose docs for time-sensitive claims and rank staleness likelihood"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+staleclaim = "staleclaim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["staleclaim*"]
