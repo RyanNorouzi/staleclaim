@@ -2,7 +2,7 @@
 
 Documentation rots silently. `staleclaim` tells you which sentences are probably lying now.
 
-It scans prose documentation (`.md`, `.txt`, `.rst`) for time-sensitive claims — phrases like "currently", "the latest version is 3.2", "next quarter", "is in beta", "the fastest", "$9/month", "we plan to" — and ranks them by how likely they are to be outdated.
+It scans prose documentation (`.md`, `.txt`, `.rst`) for time-sensitive claims, such as "currently", "the latest version is 3.2", "next quarter", "is in beta", "the fastest", "$9/month", "we plan to", and ranks them by how likely they are to be outdated.
 
 ## Install
 
@@ -10,7 +10,7 @@ It scans prose documentation (`.md`, `.txt`, `.rst`) for time-sensitive claims �
 pip install -e .
 ```
 
-Requires Python 3.10+. No third-party dependencies — only the standard library.
+Requires Python 3.10+. It uses only the standard library.
 
 ## Usage
 
@@ -81,8 +81,8 @@ staleness = 1 - 0.5 ** (age_days / half_life_days)
 
 ### Age Determination
 
-1. **Git commit date** — Uses `git log -1 --format=%cI -- <file>` for the last commit timestamp (author date, UTC).
-2. **File mtime fallback** — If not in a git repo or git fails, falls back to the file's modification time (`st_mtime`, UTC).
+1. **Git commit date:** Uses `git log -1 --format=%cI -- <file>` for the last commit timestamp (author date, UTC).
+2. **File mtime fallback:** If not in a git repo or git fails, falls back to the file's modification time (`st_mtime`, UTC).
 
 Both produce timezone-aware UTC datetimes.
 
@@ -97,13 +97,13 @@ Both produce timezone-aware UTC datetimes.
 
 ## Limitations
 
-- **Heuristic, not semantic** — Uses regex patterns, not NLP. False positives/negatives occur.
-- **English only** — Patterns are English-specific.
-- **Sentence splitting** — Uses a simple regex; complex punctuation may split incorrectly.
-- **Git history required for accuracy** — Without git, file mtime may not reflect when the *content* was written (e.g., after `git checkout` or `cp`).
-- **No VCS besides git** — Only git is supported for commit dates.
-- **Single-file half-lives** — All claims in a category share the same half-life; context-specific tuning isn't supported.
-- **No incremental mode** — Re-scans entire tree each run.
+- **Heuristic, not semantic:** Uses regex patterns, not NLP. False positives/negatives occur.
+- **English only:** Patterns are English-specific.
+- **Sentence splitting:** Uses a simple regex; complex punctuation may split incorrectly.
+- **Git history required for accuracy:** Without git, file mtime may not reflect when the *content* was written (e.g., after `git checkout` or `cp`).
+- **No VCS besides git:** Only git is supported for commit dates.
+- **Single-file half-lives:** All claims in a category share the same half-life; context-specific tuning isn't supported.
+- **No incremental mode:** Re-scans entire tree each run.
 
 ## License
 
